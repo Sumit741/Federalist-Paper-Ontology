@@ -1,0 +1,5 @@
+"record","essay","edition","person","endorsingPerson","approved"
+"https://w3id.org/federalist-paper-ontology/RR_Gideon_Madison",,"https://w3id.org/federalist-paper-ontology/GideonEdition","https://w3id.org/federalist-paper-ontology/Madison",,
+"https://w3id.org/federalist-paper-ontology/RR_Hopkins_Dawson",,"https://w3id.org/federalist-paper-ontology/HopkinsEdition","https://w3id.org/federalist-paper-ontology/Coleman",,"false"
+"https://w3id.org/federalist-paper-ontology/RR_Hopkins_JCH",,"https://w3id.org/federalist-paper-ontology/HopkinsEdition","https://w3id.org/federalist-paper-ontology/Wells","https://w3id.org/federalist-paper-ontology/Hamilton","true"
+"https://w3id.org/federalist-paper-ontology/RR_McLean_Hamilton",,"https://w3id.org/federalist-paper-ontology/McLeanEdition","https://w3id.org/federalist-paper-ontology/Hamilton",,

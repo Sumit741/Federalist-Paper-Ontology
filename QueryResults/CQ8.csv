@@ -1,0 +1,7 @@
+"record","source","claimant","writer","isDifferent"
+"https://w3id.org/federalist-paper-ontology/AR_Gideon_1","https://w3id.org/federalist-paper-ontology/GideonEdition","https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/JacobGideon","true"
+"https://w3id.org/federalist-paper-ontology/AR_Gideon_10","https://w3id.org/federalist-paper-ontology/GideonEdition","https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/JacobGideon","true"
+"https://w3id.org/federalist-paper-ontology/AR_Gideon_11","https://w3id.org/federalist-paper-ontology/GideonEdition","https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/JacobGideon","true"
+"https://w3id.org/federalist-paper-ontology/AR_Benson_1","https://w3id.org/federalist-paper-ontology/BensonList","https://w3id.org/federalist-paper-ontology/Hamilton","https://w3id.org/federalist-paper-ontology/Hamilton","false"
+"https://w3id.org/federalist-paper-ontology/AR_Benson_10","https://w3id.org/federalist-paper-ontology/BensonList","https://w3id.org/federalist-paper-ontology/Hamilton","https://w3id.org/federalist-paper-ontology/Hamilton","false"
+"https://w3id.org/federalist-paper-ontology/AR_Benson_11","https://w3id.org/federalist-paper-ontology/BensonList","https://w3id.org/federalist-paper-ontology/Hamilton","https://w3id.org/federalist-paper-ontology/Hamilton","false"

@@ -1,207 +1,439 @@
+@prefix : <https://w3id.org/federalist-paper-ontology/> .
 @prefix fed: <https://w3id.org/federalist-paper-ontology/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/federalist-paper-ontology/> .
 
-# Project namespace proposed for local use; no w3id registration is implied.
-<https://w3id.org/federalist-paper-ontology/> a owl:Ontology ;
-    rdfs:label "Federalist Papers Ontology" ;
-    rdfs:comment "Translation of the supplied six-module axiom set. Spelling and Manchester syntax typos are normalized; no additional domain, range, cardinality, or disjointness axioms are imposed." .
+<https://w3id.org/federalist-paper-ontology/> rdf:type owl:Ontology .
 
-# Class declarations
-fed:Appearance a owl:Class .
-fed:Publication a owl:Class .
-fed:Newspaper a owl:Class .
-fed:Edition a owl:Class .
-fed:Essay a owl:Class .
-fed:Topic a owl:Class .
-fed:Agent a owl:Class .
-fed:Person a owl:Class .
-fed:Organization a owl:Class .
-fed:Source a owl:Class .
-fed:SourceStatus a owl:Class .
-fed:AuthorshipList a owl:Class .
-fed:Study a owl:Class .
-fed:Letter a owl:Class .
-fed:Record a owl:Class .
-fed:AuthorshipRecord a owl:Class .
-fed:JointRecord a owl:Class .
-fed:RevisionRecord a owl:Class .
+#################################################################
+#    Annotation properties
+#################################################################
 
-# Property declarations (scoped restrictions appear below).
-fed:inPublication a owl:ObjectProperty .
-fed:ofEssay a owl:ObjectProperty .
-fed:hasTopic a owl:ObjectProperty .
-fed:hasSourceStatus a owl:ObjectProperty .
-fed:hasRecipient a owl:ObjectProperty .
-fed:hasSender a owl:ObjectProperty .
-fed:isDirectlyBasedOn a owl:ObjectProperty .
-fed:hasWriter a owl:ObjectProperty .
-fed:endorsedBy a owl:ObjectProperty .
-fed:isRecordedIn a owl:ObjectProperty .
-fed:isAboutEssay a owl:ObjectProperty .
-fed:creditsPerson a owl:ObjectProperty .
-fed:hasClaimant a owl:ObjectProperty .
-fed:inEdition a owl:ObjectProperty .
-fed:madeBy a owl:ObjectProperty .
+###  http://ontologydesignpatterns.org/opla-sd#entityPosition
+<http://ontologydesignpatterns.org/opla-sd#entityPosition> rdf:type owl:AnnotationProperty .
 
-fed:hasDate a owl:DatatypeProperty .
-fed:hasPrintedNumber a owl:DatatypeProperty .
-fed:hasMcLeanNumber a owl:DatatypeProperty .
-fed:hasName a owl:DatatypeProperty .
-fed:hasLatestDate a owl:DatatypeProperty .
-fed:hasEarliestDate a owl:DatatypeProperty .
-fed:hasPublishedDate a owl:DatatypeProperty .
-fed:hasCreatedDate a owl:DatatypeProperty .
-fed:hasLocation a owl:DatatypeProperty .
-fed:wasApproved a owl:DatatypeProperty .
 
-# PUBLICATION MODULE
-# Appearance SubClassOf inPublication only Publication
-fed:Appearance rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:inPublication ; owl:allValuesFrom fed:Publication ] .
+###  http://ontologydesignpatterns.org/opla-sd#entityPositionX
+<http://ontologydesignpatterns.org/opla-sd#entityPositionX> rdf:type owl:AnnotationProperty .
 
-fed:Newspaper rdfs:subClassOf fed:Publication .
-fed:Edition rdfs:subClassOf fed:Publication .
 
-# Appearance SubClassOf hasDate max 1 xsd:date
-fed:Appearance rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
+###  http://ontologydesignpatterns.org/opla-sd#entityPositionY
+<http://ontologydesignpatterns.org/opla-sd#entityPositionY> rdf:type owl:AnnotationProperty .
 
-# Appearance SubClassOf hasPrintedNumber max 1 xsd:positiveInteger
-fed:Appearance rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasPrintedNumber ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:positiveInteger ] .
 
-# Essay SubClassOf inverse ofEssay some Appearance
-fed:Essay rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty [ owl:inverseOf fed:ofEssay ] ; owl:someValuesFrom fed:Appearance ] .
+#################################################################
+#    Datatypes
+#################################################################
 
-fed:Newspaper owl:disjointWith fed:Edition .
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype ;
+         <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "242.6252991962764"^^xsd:double ;
+                                                                      <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "214.33768826213873"^^xsd:double ;
+                                                                      rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                    ] .
 
-# ESSAY MODULE
-fed:Essay rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasTopic ; owl:allValuesFrom fed:Topic ] .
 
-fed:Essay rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasMcLeanNumber ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:positiveInteger ] .
+#################################################################
+#    Object Properties
+#################################################################
 
-# AGENT MODULE
-fed:Person rdfs:subClassOf fed:Agent .
-fed:Organization rdfs:subClassOf fed:Agent .
+###  https://w3id.org/federalist-paper-ontology/endorsedBy
+fed:endorsedBy rdf:type owl:ObjectProperty .
 
-fed:Agent rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasName ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:string ] .
 
-# SOURCE MODULE
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasLatestDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
+###  https://w3id.org/federalist-paper-ontology/hasClaimant
+fed:hasClaimant rdf:type owl:ObjectProperty .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasEarliestDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasPublishedDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
+###  https://w3id.org/federalist-paper-ontology/hasRecipient
+fed:hasRecipient rdf:type owl:ObjectProperty .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasCreatedDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasSourceStatus ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onClass fed:SourceStatus ] .
+###  https://w3id.org/federalist-paper-ontology/hasSender
+fed:hasSender rdf:type owl:ObjectProperty .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasLocation ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:string ] .
 
-fed:AuthorshipList rdfs:subClassOf fed:Source .
-fed:Edition rdfs:subClassOf fed:Source .
-fed:Study rdfs:subClassOf fed:Source .
-fed:Letter rdfs:subClassOf fed:Source .
+###  https://w3id.org/federalist-paper-ontology/hasSourceStatus
+fed:hasSourceStatus rdf:type owl:ObjectProperty .
 
-fed:Letter rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasRecipient ; owl:allValuesFrom fed:Person ] .
 
-fed:Letter rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasSender ; owl:allValuesFrom fed:Person ] .
+###  https://w3id.org/federalist-paper-ontology/hasTopic
+fed:hasTopic rdf:type owl:ObjectProperty .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:isDirectlyBasedOn ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onClass fed:Source ] .
 
-# Source SubClassOf isDirectlyBasedOn only Source
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:isDirectlyBasedOn ; owl:allValuesFrom fed:Source ] .
+###  https://w3id.org/federalist-paper-ontology/inEdition
+fed:inEdition rdf:type owl:ObjectProperty .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasWriter ; owl:someValuesFrom fed:Agent ] .
 
-fed:Source rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasWriter ; owl:allValuesFrom fed:Agent ] .
+###  https://w3id.org/federalist-paper-ontology/inPublication
+fed:inPublication rdf:type owl:ObjectProperty .
 
-fed:hasSender rdfs:subPropertyOf fed:hasWriter .
 
-# RECORD MODULE
-fed:Record rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasEarliestDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
+###  https://w3id.org/federalist-paper-ontology/isAboutEssay
+fed:isAboutEssay rdf:type owl:ObjectProperty .
 
-fed:Record rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasLatestDate ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:date ] .
 
-fed:Record rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:endorsedBy ; owl:allValuesFrom fed:Person ] .
+###  https://w3id.org/federalist-paper-ontology/isDirectlyBasedOn
+fed:isDirectlyBasedOn rdf:type owl:ObjectProperty .
 
-fed:Record rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:isRecordedIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onClass fed:Source ] .
 
-fed:Record rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:isAboutEssay ; owl:allValuesFrom fed:Essay ] .
+###  https://w3id.org/federalist-paper-ontology/isRecordedIn
+fed:isRecordedIn rdf:type owl:ObjectProperty .
 
-fed:AuthorshipRecord rdfs:subClassOf fed:Record .
 
-fed:AuthorshipRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:creditsPerson ; owl:someValuesFrom fed:Person ] .
+###  https://w3id.org/federalist-paper-ontology/madeBy
+fed:madeBy rdf:type owl:ObjectProperty .
 
-# AuthorshipRecord SubClassOf creditsPerson only Person
-fed:AuthorshipRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:creditsPerson ; owl:allValuesFrom fed:Person ] .
 
-fed:AuthorshipRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasClaimant ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onClass fed:Person ] .
+###  https://w3id.org/federalist-paper-ontology/ofEssay
+fed:ofEssay rdf:type owl:ObjectProperty .
 
-# AuthorshipRecord SubClassOf hasClaimant only Person
-fed:AuthorshipRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:hasClaimant ; owl:allValuesFrom fed:Person ] .
 
-fed:JointRecord rdfs:subClassOf fed:AuthorshipRecord .
+#################################################################
+#    Data properties
+#################################################################
 
-# JointRecord SubClassOf creditsPerson min 2 Person
-fed:JointRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:creditsPerson ; owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-    owl:onClass fed:Person ] .
+###  https://w3id.org/federalist-paper-ontology/hasCreatedDate
+fed:hasCreatedDate rdf:type owl:DatatypeProperty .
 
-# REVISION RECORD MODULE
-fed:RevisionRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:wasApproved ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    owl:onDataRange xsd:boolean ] .
 
-# Scoped domain: inEdition some Edition SubClassOf RevisionRecord
-[ a owl:Restriction ; owl:onProperty fed:inEdition ;
-    owl:someValuesFrom fed:Edition ] rdfs:subClassOf fed:RevisionRecord .
+###  https://w3id.org/federalist-paper-ontology/hasDate
+fed:hasDate rdf:type owl:DatatypeProperty .
 
-fed:RevisionRecord rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty fed:madeBy ; owl:allValuesFrom fed:Person ] .
 
-fed:RevisionRecord rdfs:subClassOf fed:Record .
+###  https://w3id.org/federalist-paper-ontology/hasEarliestDate
+fed:hasEarliestDate rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasLatestDate
+fed:hasLatestDate rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasLocation
+fed:hasLocation rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasMcLeanNumber
+fed:hasMcLeanNumber rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasName
+fed:hasName rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasPrintedNumber
+fed:hasPrintedNumber rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/hasPublishedDate
+fed:hasPublishedDate rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/federalist-paper-ontology/wasApproved
+fed:wasApproved rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2002/07/owl#Thing
+owl:Thing rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Class ;
+                            owl:unionOf ( fed:RevisionRecord
+                                          [ rdf:type owl:Class ;
+                                            owl:complementOf [ rdf:type owl:Restriction ;
+                                                               owl:onProperty fed:inEdition ;
+                                                               owl:someValuesFrom fed:Edition
+                                                             ]
+                                          ]
+                                        )
+                          ] ;
+          <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "238.6990549561688"^^xsd:double ;
+                                                                       <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "63.55410827136636"^^xsd:double ;
+                                                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                     ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Agent
+fed:Agent rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty fed:hasName ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ;
+          <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "118.61028812859766"^^xsd:double ;
+                                                                       <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "129.9354027323068"^^xsd:double ;
+                                                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                     ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Appearance
+fed:Appearance rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty fed:inPublication ;
+                                 owl:allValuesFrom fed:Publication
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty fed:hasDate ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:date
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty fed:hasPrintedNumber ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:positiveInteger
+                               ] ;
+               <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "237.35090241361704"^^xsd:double ;
+                                                                            <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "214.8308657697008"^^xsd:double ;
+                                                                            rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                          ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/AuthorshipList
+fed:AuthorshipList rdf:type owl:Class ;
+                   rdfs:subClassOf fed:Source ;
+                   <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "72.35311519611925"^^xsd:double ;
+                                                                                <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "235.595053021046"^^xsd:double ;
+                                                                                rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                              ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/AuthorshipRecord
+fed:AuthorshipRecord rdf:type owl:Class ;
+                     rdfs:subClassOf fed:Record ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty fed:hasClaimant ;
+                                       owl:allValuesFrom fed:Person
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty fed:hasClaimant ;
+                                       owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                       owl:onClass fed:Person
+                                     ] ;
+                     <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "216.23940763362657"^^xsd:double ;
+                                                                                  <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "18.73277589512144"^^xsd:double ;
+                                                                                  rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                                ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Edition
+fed:Edition rdf:type owl:Class ;
+            rdfs:subClassOf fed:Publication ,
+                            fed:Source ;
+            owl:disjointWith fed:Newspaper ;
+            <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "142.68414381850803"^^xsd:double ;
+                                                                         <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "229.18539612908103"^^xsd:double ;
+                                                                         rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                       ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Essay
+fed:Essay rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty [ owl:inverseOf fed:ofEssay
+                                           ] ;
+                            owl:someValuesFrom fed:Appearance
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty fed:hasTopic ;
+                            owl:allValuesFrom fed:Topic
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty fed:hasMcLeanNumber ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:positiveInteger
+                          ] ;
+          <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "238.03501911556185"^^xsd:double ;
+                                                                       <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "250.72103590840925"^^xsd:double ;
+                                                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                     ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/JointRecord
+fed:JointRecord rdf:type owl:Class ;
+                rdfs:subClassOf fed:AuthorshipRecord ;
+                <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "153.31318283044473"^^xsd:double ;
+                                                                             <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "148.77558344686346"^^xsd:double ;
+                                                                             rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                           ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Letter
+fed:Letter rdf:type owl:Class ;
+           rdfs:subClassOf fed:Source ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasRecipient ;
+                             owl:allValuesFrom fed:Person
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasSender ;
+                             owl:allValuesFrom fed:Person
+                           ] ;
+           <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "102.76847123154668"^^xsd:double ;
+                                                                        <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "18.43983905192587"^^xsd:double ;
+                                                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                      ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Newspaper
+fed:Newspaper rdf:type owl:Class ;
+              rdfs:subClassOf fed:Publication ;
+              <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "239.49331098520292"^^xsd:double ;
+                                                                           <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "8.97389857974338"^^xsd:double ;
+                                                                           rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                         ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Organization
+fed:Organization rdf:type owl:Class ;
+                 rdfs:subClassOf fed:Agent ;
+                 <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "254.65179861958225"^^xsd:double ;
+                                                                              <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "108.20242903473847"^^xsd:double ;
+                                                                              rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                            ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Person
+fed:Person rdf:type owl:Class ;
+           rdfs:subClassOf fed:Agent ;
+           <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "135.18712854635626"^^xsd:double ;
+                                                                        <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "271.8624947373592"^^xsd:double ;
+                                                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                      ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Publication
+fed:Publication rdf:type owl:Class ;
+                <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "76.18199346501464"^^xsd:double ;
+                                                                             <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "121.0145578446437"^^xsd:double ;
+                                                                             rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                           ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Record
+fed:Record rdf:type owl:Class ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:endorsedBy ;
+                             owl:allValuesFrom fed:Person
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:isAboutEssay ;
+                             owl:allValuesFrom fed:Essay
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:isRecordedIn ;
+                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onClass fed:Source
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasEarliestDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasLatestDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ;
+           <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "132.61316646122006"^^xsd:double ;
+                                                                        <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "98.02450546676964"^^xsd:double ;
+                                                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                      ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/RevisionRecord
+fed:RevisionRecord rdf:type owl:Class ;
+                   rdfs:subClassOf fed:Record ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty fed:madeBy ;
+                                     owl:allValuesFrom fed:Person
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty fed:wasApproved ;
+                                     owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onDataRange xsd:boolean
+                                   ] ;
+                   <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "67.69797253573635"^^xsd:double ;
+                                                                                <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "237.36139621591556"^^xsd:double ;
+                                                                                rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                              ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Source
+fed:Source rdf:type owl:Class ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:isDirectlyBasedOn ;
+                             owl:allValuesFrom fed:Source
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasSourceStatus ;
+                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onClass fed:SourceStatus
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:isDirectlyBasedOn ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onClass fed:Source
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasCreatedDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasEarliestDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasLatestDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasLocation ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:string
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty fed:hasPublishedDate ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:date
+                           ] ;
+           <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "102.95808876608805"^^xsd:double ;
+                                                                        <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "249.4070360760101"^^xsd:double ;
+                                                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                      ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/SourceStatus
+fed:SourceStatus rdf:type owl:Class ;
+                 <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "279.7599848722406"^^xsd:double ;
+                                                                              <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "187.54375125235214"^^xsd:double ;
+                                                                              rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                            ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Study
+fed:Study rdf:type owl:Class ;
+          rdfs:subClassOf fed:Source ;
+          <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "56.20605876523934"^^xsd:double ;
+                                                                       <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "144.39979157154502"^^xsd:double ;
+                                                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                     ] .
+
+
+###  https://w3id.org/federalist-paper-ontology/Topic
+fed:Topic rdf:type owl:Class ;
+          <http://ontologydesignpatterns.org/opla-sd#entityPosition> [ <http://ontologydesignpatterns.org/opla-sd#entityPositionX> "193.4801239546211"^^xsd:double ;
+                                                                       <http://ontologydesignpatterns.org/opla-sd#entityPositionY> "172.8337935428469"^^xsd:double ;
+                                                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                                                     ] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
