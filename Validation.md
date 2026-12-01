@@ -1,6 +1,6 @@
 # Validation
 
-Result tables below are transcribed from the corresponding CSV files in `QueryResults/`. Values, including full URIs, are preserved as recorded in the CSV files; blank cells mean no value was recorded in the CSV.
+Result tables below are transcribed from the corresponding CSV files in `QueryResults/`. Ontology URIs in result tables are displayed using their local names (for example, Hamilton and Essay9); blank cells mean no value was recorded in the CSV.
 
 ## Competency Question Name
 
@@ -31,11 +31,11 @@ LIMIT 5
 
 | essay | McLeanNumber | person | source |
 | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay9 | 9 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/BensonList |
-| https://w3id.org/federalist-paper-ontology/Essay9 | 9 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/CorrectorList |
-| https://w3id.org/federalist-paper-ontology/Essay9 | 9 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/GideonEdition |
-| https://w3id.org/federalist-paper-ontology/Essay9 | 9 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/JeffersonList |
-| https://w3id.org/federalist-paper-ontology/Essay9 | 9 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/KentList |
+| Essay9 | 9 | Hamilton | BensonList |
+| Essay9 | 9 | Hamilton | CorrectorList |
+| Essay9 | 9 | Hamilton | GideonEdition |
+| Essay9 | 9 | Hamilton | JeffersonList |
+| Essay9 | 9 | Hamilton | KentList |
 
 
 ## Competency Question Name
@@ -64,11 +64,11 @@ WHERE {
 
 | source | author | essay |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 |
-| https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 |
-| https://w3id.org/federalist-paper-ontology/JeffersonList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 |
-| https://w3id.org/federalist-paper-ontology/KentList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 |
+| BensonList | Hamilton | Essay1 |
+| CorrectorList | Hamilton | Essay1 |
+| GideonEdition | Hamilton | Essay1 |
+| JeffersonList | Hamilton | Essay1 |
+| KentList | Hamilton | Essay1 |
 
 
 ## Competency Question Name
@@ -137,11 +137,11 @@ ORDER BY ?essay
 
 | essay | person1 | source1 | person2 | source2 |
 | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay18 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/CorrectorList |
-| https://w3id.org/federalist-paper-ontology/Essay18 | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/GideonEdition |
-| https://w3id.org/federalist-paper-ontology/Essay54 | https://w3id.org/federalist-paper-ontology/Jay | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/CorrectorList |
-| https://w3id.org/federalist-paper-ontology/Essay54 | https://w3id.org/federalist-paper-ontology/Jay | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/GideonEdition |
-| https://w3id.org/federalist-paper-ontology/Essay54 | https://w3id.org/federalist-paper-ontology/Jay | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/JeffersonList |
+| Essay18 | Hamilton | BensonList | Madison | CorrectorList |
+| Essay18 | Hamilton | BensonList | Madison | GideonEdition |
+| Essay54 | Jay | BensonList | Madison | CorrectorList |
+| Essay54 | Jay | BensonList | Madison | GideonEdition |
+| Essay54 | Jay | BensonList | Madison | JeffersonList |
 
 
 ## Competency Question Name
@@ -175,11 +175,11 @@ LIMIT 5
 
 | essay | author | sourceCount |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay2 | https://w3id.org/federalist-paper-ontology/Jay | 8 |
-| https://w3id.org/federalist-paper-ontology/Essay3 | https://w3id.org/federalist-paper-ontology/Jay | 8 |
-| https://w3id.org/federalist-paper-ontology/Essay4 | https://w3id.org/federalist-paper-ontology/Jay | 8 |
-| https://w3id.org/federalist-paper-ontology/Essay5 | https://w3id.org/federalist-paper-ontology/Jay | 8 |
-| https://w3id.org/federalist-paper-ontology/Essay6 | https://w3id.org/federalist-paper-ontology/Hamilton | 8 |
+| Essay2 | Jay | 8 |
+| Essay3 | Jay | 8 |
+| Essay4 | Jay | 8 |
+| Essay5 | Jay | 8 |
+| Essay6 | Hamilton | 8 |
 
 
 ## Competency Question Name
@@ -210,11 +210,11 @@ LIMIT 5
 
 | essay | source | Authors |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay18 | https://w3id.org/federalist-paper-ontology/WashingtonCopyList | Hamilton, Jay, Madison |
-| https://w3id.org/federalist-paper-ontology/Essay19 | https://w3id.org/federalist-paper-ontology/WashingtonCopyList | Hamilton, Jay, Madison |
-| https://w3id.org/federalist-paper-ontology/Essay20 | https://w3id.org/federalist-paper-ontology/WashingtonCopyList | Hamilton, Jay, Madison |
-| https://w3id.org/federalist-paper-ontology/Essay18 | https://w3id.org/federalist-paper-ontology/BensonList | Hamilton, Madison |
-| https://w3id.org/federalist-paper-ontology/Essay18 | https://w3id.org/federalist-paper-ontology/KentList | Hamilton, Madison |
+| Essay18 | WashingtonCopyList | Hamilton, Jay, Madison |
+| Essay19 | WashingtonCopyList | Hamilton, Jay, Madison |
+| Essay20 | WashingtonCopyList | Hamilton, Jay, Madison |
+| Essay18 | BensonList | Hamilton, Madison |
+| Essay18 | KentList | Hamilton, Madison |
 
 
 ## Competency Question Name
@@ -243,12 +243,12 @@ LIMIT 6
 
 | source | person | essayCount |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Madison | 17 |
-| https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Jay | 5 |
-| https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | 66 |
-| https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Madison | 30 |
-| https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Jay | 4 |
-| https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Hamilton | 51 |
+| BensonList | Madison | 17 |
+| BensonList | Jay | 5 |
+| BensonList | Hamilton | 66 |
+| CorrectorList | Madison | 30 |
+| CorrectorList | Jay | 4 |
+| CorrectorList | Hamilton | 51 |
 
 
 ## Competency Question Name
@@ -288,11 +288,11 @@ LIMIT 5
 
 | claimant | record | source | sourceType | createdDate |
 | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/AR_Corrector_1 | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/AuthorshipList |  |
-| https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/AR_Corrector_1 | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Source |  |
-| https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/AR_Corrector_10 | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/AuthorshipList |  |
-| https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/AR_Corrector_10 | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Source |  |
-| https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/AR_Corrector_11 | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/AuthorshipList |  |
+| Madison | AR_Corrector_1 | CorrectorList | AuthorshipList |  |
+| Madison | AR_Corrector_1 | CorrectorList | Source |  |
+| Madison | AR_Corrector_10 | CorrectorList | AuthorshipList |  |
+| Madison | AR_Corrector_10 | CorrectorList | Source |  |
+| Madison | AR_Corrector_11 | CorrectorList | AuthorshipList |  |
 
 
 ## Competency Question Name
@@ -349,12 +349,12 @@ ORDER BY DESC(?isDifferent) ?source ?record
 
 | record | source | claimant | writer | isDifferent |
 | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_1 | https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/JacobGideon | true |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_10 | https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/JacobGideon | true |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_11 | https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/JacobGideon | true |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_1 | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Hamilton | false |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_10 | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Hamilton | false |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_11 | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Hamilton | false |
+| AR_Gideon_1 | GideonEdition | Madison | JacobGideon | true |
+| AR_Gideon_10 | GideonEdition | Madison | JacobGideon | true |
+| AR_Gideon_11 | GideonEdition | Madison | JacobGideon | true |
+| AR_Benson_1 | BensonList | Hamilton | Hamilton | false |
+| AR_Benson_10 | BensonList | Hamilton | Hamilton | false |
+| AR_Benson_11 | BensonList | Hamilton | Hamilton | false |
 
 
 ## Competency Question Name
@@ -401,12 +401,12 @@ ORDER BY ?record ?creditedPerson
 
 | record | claimant | endorsingPerson | creditedPerson |
 | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_1 | https://w3id.org/federalist-paper-ontology/Hamilton |  | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_11 | https://w3id.org/federalist-paper-ontology/Hamilton |  | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/AR_Benson_12 | https://w3id.org/federalist-paper-ontology/Hamilton |  | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_10 |  | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/Madison |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_14 |  | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/Madison |
-| https://w3id.org/federalist-paper-ontology/AR_Gideon_18 |  | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/Madison |
+| AR_Benson_1 | Hamilton |  | Hamilton |
+| AR_Benson_11 | Hamilton |  | Hamilton |
+| AR_Benson_12 | Hamilton |  | Hamilton |
+| AR_Gideon_10 |  | Madison | Madison |
+| AR_Gideon_14 |  | Madison | Madison |
+| AR_Gideon_18 |  | Madison | Madison |
 
 
 ## Competency Question Name
@@ -431,10 +431,10 @@ ORDER BY ?source
 
 | source | originalSource |
 | --- | --- |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/MadisonCopy |
-| https://w3id.org/federalist-paper-ontology/JCHamiltonEdition | https://w3id.org/federalist-paper-ontology/HopkinsLetter1847 |
-| https://w3id.org/federalist-paper-ontology/PortFolioList | https://w3id.org/federalist-paper-ontology/HamiltonCopy |
-| https://w3id.org/federalist-paper-ontology/TieboutEdition | https://w3id.org/federalist-paper-ontology/McLeanEdition |
+| GideonEdition | MadisonCopy |
+| JCHamiltonEdition | HopkinsLetter1847 |
+| PortFolioList | HamiltonCopy |
+| TieboutEdition | McLeanEdition |
 
 
 ## Competency Question Name
@@ -460,10 +460,10 @@ ORDER BY ?status ?source
 
 | source | status | location |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/JeffersonList | https://w3id.org/federalist-paper-ontology/Surviving | Library of Congress, Rare Book Room |
-| https://w3id.org/federalist-paper-ontology/KentList | https://w3id.org/federalist-paper-ontology/Surviving | Columbia University Libraries |
-| https://w3id.org/federalist-paper-ontology/MadisonCopy | https://w3id.org/federalist-paper-ontology/Surviving | Library of Congress |
-| https://w3id.org/federalist-paper-ontology/WashingtonCopyList | https://w3id.org/federalist-paper-ontology/Surviving | National Archives |
+| JeffersonList | Surviving | Library of Congress, Rare Book Room |
+| KentList | Surviving | Columbia University Libraries |
+| MadisonCopy | Surviving | Library of Congress |
+| WashingtonCopyList | Surviving | National Archives |
 
 
 ## Competency Question Name
@@ -495,7 +495,7 @@ ORDER BY ?letter ?record
 
 | record | claimant | letter | sender | recipient | date |
 | --- | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/AR_MadisonLetter_1787 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/MadisonToRandolph1787 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/Randolph | 1787-12-02 |
+| AR_MadisonLetter_1787 | Madison | MadisonToRandolph1787 | Madison | Randolph | 1787-12-02 |
 
 
 ## Competency Question Name
@@ -542,11 +542,11 @@ LIMIT 5
 
 | essay | studySource | studyAuthor | historicalSource | historicalAuthor | agrees |
 | --- | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay49 | https://w3id.org/federalist-paper-ontology/MostellerWallace1964 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/BensonList | https://w3id.org/federalist-paper-ontology/Hamilton | false |
-| https://w3id.org/federalist-paper-ontology/Essay49 | https://w3id.org/federalist-paper-ontology/MostellerWallace1964 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/CorrectorList | https://w3id.org/federalist-paper-ontology/Madison | true |
-| https://w3id.org/federalist-paper-ontology/Essay49 | https://w3id.org/federalist-paper-ontology/MostellerWallace1964 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison | true |
-| https://w3id.org/federalist-paper-ontology/Essay49 | https://w3id.org/federalist-paper-ontology/MostellerWallace1964 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/JeffersonList | https://w3id.org/federalist-paper-ontology/Madison | true |
-| https://w3id.org/federalist-paper-ontology/Essay49 | https://w3id.org/federalist-paper-ontology/MostellerWallace1964 | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/KentList | https://w3id.org/federalist-paper-ontology/Madison | true |
+| Essay49 | MostellerWallace1964 | Madison | BensonList | Hamilton | false |
+| Essay49 | MostellerWallace1964 | Madison | CorrectorList | Madison | true |
+| Essay49 | MostellerWallace1964 | Madison | GideonEdition | Madison | true |
+| Essay49 | MostellerWallace1964 | Madison | JeffersonList | Madison | true |
+| Essay49 | MostellerWallace1964 | Madison | KentList | Madison | true |
 
 
 ## Competency Question Name
@@ -595,12 +595,12 @@ LIMIT 6
 
 | essay | publication | date | publicationNumber | firstPublishedOn |
 | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay1 | https://w3id.org/federalist-paper-ontology/IndependentJournal | 1787-10-27 | 1 | https://w3id.org/federalist-paper-ontology/IndependentJournal |
-| https://w3id.org/federalist-paper-ontology/Essay1 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-03-22 | 1 | https://w3id.org/federalist-paper-ontology/IndependentJournal |
-| https://w3id.org/federalist-paper-ontology/Essay10 | https://w3id.org/federalist-paper-ontology/DailyAdvertiser | 1787-11-22 | 10 | https://w3id.org/federalist-paper-ontology/DailyAdvertiser |
-| https://w3id.org/federalist-paper-ontology/Essay10 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-03-22 | 10 | https://w3id.org/federalist-paper-ontology/DailyAdvertiser |
-| https://w3id.org/federalist-paper-ontology/Essay11 | https://w3id.org/federalist-paper-ontology/IndependentJournal | 1787-11-24 | 11 | https://w3id.org/federalist-paper-ontology/IndependentJournal |
-| https://w3id.org/federalist-paper-ontology/Essay11 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-03-22 | 11 | https://w3id.org/federalist-paper-ontology/IndependentJournal |
+| Essay1 | IndependentJournal | 1787-10-27 | 1 | IndependentJournal |
+| Essay1 | McLeanEdition | 1788-03-22 | 1 | IndependentJournal |
+| Essay10 | DailyAdvertiser | 1787-11-22 | 10 | DailyAdvertiser |
+| Essay10 | McLeanEdition | 1788-03-22 | 10 | DailyAdvertiser |
+| Essay11 | IndependentJournal | 1787-11-24 | 11 | IndependentJournal |
+| Essay11 | McLeanEdition | 1788-03-22 | 11 | IndependentJournal |
 
 
 ## Competency Question Name
@@ -651,14 +651,14 @@ ORDER BY ?essayNumber ?essay
 
 | essay | essayNumber | edition | firstDate |
 | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay78 | 78 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay79 | 79 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay80 | 80 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay81 | 81 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay82 | 82 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay83 | 83 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay84 | 84 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
-| https://w3id.org/federalist-paper-ontology/Essay85 | 85 | https://w3id.org/federalist-paper-ontology/McLeanEdition | 1788-05-28 |
+| Essay78 | 78 | McLeanEdition | 1788-05-28 |
+| Essay79 | 79 | McLeanEdition | 1788-05-28 |
+| Essay80 | 80 | McLeanEdition | 1788-05-28 |
+| Essay81 | 81 | McLeanEdition | 1788-05-28 |
+| Essay82 | 82 | McLeanEdition | 1788-05-28 |
+| Essay83 | 83 | McLeanEdition | 1788-05-28 |
+| Essay84 | 84 | McLeanEdition | 1788-05-28 |
+| Essay85 | 85 | McLeanEdition | 1788-05-28 |
 
 
 ## Competency Question Name
@@ -701,12 +701,12 @@ ORDER BY ?mcLeanNumber ?newspaper ?newspaperNumber
 
 | essay | newspaperNumber | mcLeanNumber |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay1 | 1 | 1 |
-| https://w3id.org/federalist-paper-ontology/Essay8 | 8 | 8 |
-| https://w3id.org/federalist-paper-ontology/Essay10 | 10 | 10 |
-| https://w3id.org/federalist-paper-ontology/Essay29 | 35 | 29 |
-| https://w3id.org/federalist-paper-ontology/Essay30 | 29 | 30 |
-| https://w3id.org/federalist-paper-ontology/Essay33 | 31 | 33 |
+| Essay1 | 1 | 1 |
+| Essay8 | 8 | 8 |
+| Essay10 | 10 | 10 |
+| Essay29 | 35 | 29 |
+| Essay30 | 29 | 30 |
+| Essay33 | 31 | 33 |
 
 
 ## Competency Question Name
@@ -742,16 +742,16 @@ LIMIT 10
 
 | essay | newspaperNumber | mcLeanNumber |
 | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay29 | 35 | 29 |
-| https://w3id.org/federalist-paper-ontology/Essay30 | 29 | 30 |
-| https://w3id.org/federalist-paper-ontology/Essay31 | 30 | 31 |
-| https://w3id.org/federalist-paper-ontology/Essay32 | 31 | 32 |
-| https://w3id.org/federalist-paper-ontology/Essay33 | 31 | 33 |
-| https://w3id.org/federalist-paper-ontology/Essay34 | 32 | 34 |
-| https://w3id.org/federalist-paper-ontology/Essay35 | 33 | 35 |
-| https://w3id.org/federalist-paper-ontology/Essay36 | 34 | 36 |
-| https://w3id.org/federalist-paper-ontology/Essay37 | 36 | 37 |
-| https://w3id.org/federalist-paper-ontology/Essay38 | 37 | 38 |
+| Essay29 | 35 | 29 |
+| Essay30 | 29 | 30 |
+| Essay31 | 30 | 31 |
+| Essay32 | 31 | 32 |
+| Essay33 | 31 | 33 |
+| Essay34 | 32 | 34 |
+| Essay35 | 33 | 35 |
+| Essay36 | 34 | 36 |
+| Essay37 | 36 | 37 |
+| Essay38 | 37 | 38 |
 
 
 ## Competency Question Name
@@ -790,10 +790,10 @@ ORDER BY ?edition
 
 | record | essay | edition | person | endorsingPerson | approved |
 | --- | --- | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/RR_Gideon_Madison |  | https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison |  |  |
-| https://w3id.org/federalist-paper-ontology/RR_Hopkins_Dawson |  | https://w3id.org/federalist-paper-ontology/HopkinsEdition | https://w3id.org/federalist-paper-ontology/Coleman |  | false |
-| https://w3id.org/federalist-paper-ontology/RR_Hopkins_JCH |  | https://w3id.org/federalist-paper-ontology/HopkinsEdition | https://w3id.org/federalist-paper-ontology/Wells | https://w3id.org/federalist-paper-ontology/Hamilton | true |
-| https://w3id.org/federalist-paper-ontology/RR_McLean_Hamilton |  | https://w3id.org/federalist-paper-ontology/McLeanEdition | https://w3id.org/federalist-paper-ontology/Hamilton |  |  |
+| RR_Gideon_Madison |  | GideonEdition | Madison |  |  |
+| RR_Hopkins_Dawson |  | HopkinsEdition | Coleman |  | false |
+| RR_Hopkins_JCH |  | HopkinsEdition | Wells | Hamilton | true |
+| RR_McLean_Hamilton |  | McLeanEdition | Hamilton |  |  |
 
 
 ## Competency Question Name
@@ -826,11 +826,11 @@ ORDER BY ?edition ?essay ?author
 
 | edition | author | essay | earliestDate |
 | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay1 | 1818-01-01 |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Madison | https://w3id.org/federalist-paper-ontology/Essay10 | 1818-01-01 |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay11 | 1818-01-01 |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay12 | 1818-01-01 |
-| https://w3id.org/federalist-paper-ontology/GideonEdition | https://w3id.org/federalist-paper-ontology/Hamilton | https://w3id.org/federalist-paper-ontology/Essay13 | 1818-01-01 |
+| GideonEdition | Hamilton | Essay1 | 1818-01-01 |
+| GideonEdition | Madison | Essay10 | 1818-01-01 |
+| GideonEdition | Hamilton | Essay11 | 1818-01-01 |
+| GideonEdition | Hamilton | Essay12 | 1818-01-01 |
+| GideonEdition | Hamilton | Essay13 | 1818-01-01 |
 
 
 ## Competency Question Name
@@ -863,9 +863,9 @@ LIMIT 5
 
 | essay | topic | record | creditedPerson |
 | --- | --- | --- | --- |
-| https://w3id.org/federalist-paper-ontology/Essay52 | https://w3id.org/federalist-paper-ontology/HouseOfRepresentatives | https://w3id.org/federalist-paper-ontology/AR_Benson_52 | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/Essay52 | https://w3id.org/federalist-paper-ontology/HouseOfRepresentatives | https://w3id.org/federalist-paper-ontology/AR_Kent_52 | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/Essay52 | https://w3id.org/federalist-paper-ontology/HouseOfRepresentatives | https://w3id.org/federalist-paper-ontology/AR_PortFolio_52 | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/Essay52 | https://w3id.org/federalist-paper-ontology/HouseOfRepresentatives | https://w3id.org/federalist-paper-ontology/AR_WashCopy_52 | https://w3id.org/federalist-paper-ontology/Hamilton |
-| https://w3id.org/federalist-paper-ontology/Essay52 | https://w3id.org/federalist-paper-ontology/HouseOfRepresentatives | https://w3id.org/federalist-paper-ontology/AR_Corrector_52 | https://w3id.org/federalist-paper-ontology/Madison |
+| Essay52 | HouseOfRepresentatives | AR_Benson_52 | Hamilton |
+| Essay52 | HouseOfRepresentatives | AR_Kent_52 | Hamilton |
+| Essay52 | HouseOfRepresentatives | AR_PortFolio_52 | Hamilton |
+| Essay52 | HouseOfRepresentatives | AR_WashCopy_52 | Hamilton |
+| Essay52 | HouseOfRepresentatives | AR_Corrector_52 | Madison |
 
