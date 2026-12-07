@@ -1,21 +1,21 @@
 @prefix fed: <https://w3id.org/federalist-paper-ontology/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-fed:RR_Gideon_Madison a fed:RevisionRecords ;
+fed:RR_Gideon_Madison a fed:RevisionRecord ;
     fed:inEdition fed:GideonEdition ;
     fed:isRecordedIn fed:SyrettCooke1962 .
 
-fed:RR_Hopkins_Dawson a fed:RevisionRecords ;
+fed:RR_Hopkins_Dawson a fed:RevisionRecord ;
     fed:inEdition fed:HopkinsEdition ;
     fed:isRecordedIn fed:DawsonEdition ;
     fed:wasApproved false .
 
-fed:RR_Hopkins_JCH a fed:RevisionRecords ;
+fed:RR_Hopkins_JCH a fed:RevisionRecord ;
     fed:inEdition fed:HopkinsEdition ;
     fed:isRecordedIn fed:JCHamiltonEdition ;
     fed:wasApproved true .
 
-fed:RR_McLean_Hamilton a fed:RevisionRecords ;
+fed:RR_McLean_Hamilton a fed:RevisionRecord ;
     fed:inEdition fed:McLeanEdition ;
     fed:isRecordedIn fed:SyrettCooke1962 .
 

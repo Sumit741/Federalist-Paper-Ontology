@@ -153,7 +153,7 @@ fed:wasApproved rdf:type owl:DatatypeProperty .
 ###  http://www.w3.org/2002/07/owl#Thing
 owl:Thing rdf:type owl:Class ;
           rdfs:subClassOf [ rdf:type owl:Class ;
-                            owl:unionOf ( fed:RevisionRecords
+                            owl:unionOf ( fed:RevisionRecord
                                           [ rdf:type owl:Class ;
                                             owl:complementOf [ rdf:type owl:Restriction ;
                                                                owl:onProperty fed:inEdition ;
@@ -368,8 +368,8 @@ fed:Record rdf:type owl:Class ;
                                                                       ] .
 
 
-###  https://w3id.org/federalist-paper-ontology/RevisionRecords
-fed:RevisionRecords rdf:type owl:Class ;
+###  https://w3id.org/federalist-paper-ontology/RevisionRecord
+fed:RevisionRecord rdf:type owl:Class ;
                    rdfs:subClassOf fed:Record ,
                                    [ rdf:type owl:Restriction ;
                                      owl:onProperty fed:madeBy ;
