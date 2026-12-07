@@ -232,7 +232,6 @@ LIMIT 6
 **SPARQL Query:**
 
 ```
-source is it, and when was it created?
 PREFIX fed: <https://w3id.org/federalist-paper-ontology/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
