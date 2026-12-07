@@ -80,68 +80,40 @@ WHERE {
 **SPARQL Query:**
 
 ```
-PREFIX fed: https://w3id.org/federalist-paper-ontology/
+PREFIX fed: <https://w3id.org/federalist-paper-ontology/>
 
 SELECT DISTINCT ?essay ?person1 ?source1 ?person2 ?source2
 WHERE {
-    {
-        SELECT DISTINCT ?essay ?person1 ?source1 ?person2 ?source2
-        WHERE {
-            VALUES ?essay { fed:Essay18 }
+    ?record1 fed:isAboutEssay ?essay ;
+             fed:creditsPerson ?person1 ;
+             fed:isRecordedIn ?source1 .
 
-            ?record1 fed:isAboutEssay ?essay ;
-                     fed:creditsPerson ?person1 ;
-                     fed:isRecordedIn ?source1 .
+    ?record2 fed:isAboutEssay ?essay ;
+             fed:creditsPerson ?person2 ;
+             fed:isRecordedIn ?source2 .
 
-            ?record2 fed:isAboutEssay ?essay ;
-                     fed:creditsPerson ?person2 ;
-                     fed:isRecordedIn ?source2 .
+    FILTER(?source1 != ?source2)
 
-            FILTER(?source1 != ?source2)
-
-            FILTER NOT EXISTS {
-                ?record2 fed:creditsPerson ?person1 .
-            }
-        }
-        ORDER BY ?source1 ?source2 ?person1 ?person2
-        LIMIT 2
-    }
-    UNION
-    {
-        SELECT DISTINCT ?essay ?person1 ?source1 ?person2 ?source2
-        WHERE {
-            VALUES ?essay { fed:Essay54 }
-
-            ?record1 fed:isAboutEssay ?essay ;
-                     fed:creditsPerson ?person1 ;
-                     fed:isRecordedIn ?source1 .
-
-            ?record2 fed:isAboutEssay ?essay ;
-                     fed:creditsPerson ?person2 ;
-                     fed:isRecordedIn ?source2 .
-
-            FILTER(?source1 != ?source2)
-
-            FILTER NOT EXISTS {
-                ?record2 fed:creditsPerson ?person1 .
-            }
-        }
-        ORDER BY ?source1 ?source2 ?person1 ?person2
-        LIMIT 2
+    FILTER NOT EXISTS {
+        ?otherRecord fed:isAboutEssay ?essay ;
+                     fed:isRecordedIn ?source2 ;
+                     fed:creditsPerson ?person1 .
     }
 }
-ORDER BY ?essay
+ORDER BY ?essay ?source1 ?source2 ?person1 ?person2
+LIMIT 6
 ```
 
 **Results:**
 
 | essay | person1 | source1 | person2 | source2 |
 | --- | --- | --- | --- | --- |
-| Essay18 | Hamilton | BensonList | Madison | CorrectorList |
-| Essay18 | Hamilton | BensonList | Madison | GideonEdition |
-| Essay54 | Jay | BensonList | Madison | CorrectorList |
-| Essay54 | Jay | BensonList | Madison | GideonEdition |
-| Essay54 | Jay | BensonList | Madison | JeffersonList |
+| Essay1 | Hamilton | BensonList | Jay | WashingtonCopyList |
+| Essay1 | Hamilton | CorrectorList | Jay | WashingtonCopyList |
+| Essay1 | Hamilton | GideonEdition | Jay | WashingtonCopyList |
+| Essay1 | Hamilton | JeffersonList | Jay | WashingtonCopyList |
+| Essay1 | Hamilton | KentList | Jay | WashingtonCopyList |
+| Essay1 | Hamilton | PortFolioList | Jay | WashingtonCopyList |
 
 
 ## Competency Question Name
