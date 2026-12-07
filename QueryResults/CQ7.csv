@@ -1,5 +1,6 @@
-record,source,sourceType,sourceCreatedDate,sourceEarliestDate,sourceLatestDate,sourcePublishedDate,recordEarliestDate,recordLatestDate
-https://w3id.org/federalist-paper-ontology/AR_Benson_51,https://w3id.org/federalist-paper-ontology/BensonList,https://w3id.org/federalist-paper-ontology/AuthorshipList,,1804-01-01,1804-07-12,1817-03-25,,
-https://w3id.org/federalist-paper-ontology/AR_Gideon_51,https://w3id.org/federalist-paper-ontology/GideonEdition,https://w3id.org/federalist-paper-ontology/Edition,,1818-01-01,1818-12-31,,,
-https://w3id.org/federalist-paper-ontology/AR_Kent_51,https://w3id.org/federalist-paper-ontology/KentList,https://w3id.org/federalist-paper-ontology/AuthorshipList,,,1804-07-12,,1800-01-01,1804-07-12
-https://w3id.org/federalist-paper-ontology/AR_MadisonLetter_1787,https://w3id.org/federalist-paper-ontology/MadisonToRandolph1787,https://w3id.org/federalist-paper-ontology/Letter,1787-12-02,,,,,
+"claimant","record","source","sourceType","createdDate"
+"https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/AR_Corrector_1","https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/AuthorshipList",
+"https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/AR_Corrector_1","https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/Source",
+"https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/AR_Corrector_10","https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/AuthorshipList",
+"https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/AR_Corrector_10","https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/Source",
+"https://w3id.org/federalist-paper-ontology/Madison","https://w3id.org/federalist-paper-ontology/AR_Corrector_11","https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/AuthorshipList",

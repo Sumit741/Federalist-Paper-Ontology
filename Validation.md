@@ -235,44 +235,35 @@ LIMIT 6
 PREFIX fed: <https://w3id.org/federalist-paper-ontology/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT ?record ?source ?sourceType
-    ?sourceCreatedDate ?sourceEarliestDate ?sourceLatestDate
-    ?sourcePublishedDate ?recordEarliestDate ?recordLatestDate
+SELECT DISTINCT
+    ?claimant ?record ?source ?sourceType ?createdDate
 WHERE {
-    VALUES ?record {
-        fed:AR_Benson_51
-        fed:AR_Kent_51
-        fed:AR_MadisonLetter_1787
-        fed:AR_Gideon_51
-    }
+    VALUES ?claimant { fed:Madison }
 
     ?record a/rdfs:subClassOf* fed:AuthorshipRecord ;
+            fed:hasClaimant ?claimant ;
             fed:isRecordedIn ?source .
 
     ?source a ?sourceType .
     ?sourceType rdfs:subClassOf* fed:Source .
-    FILTER(?sourceType != fed:Source)
 
-    OPTIONAL { ?source fed:hasCreatedDate ?sourceCreatedDate . }
-    OPTIONAL { ?source fed:hasEarliestDate ?sourceEarliestDate . }
-    OPTIONAL { ?source fed:hasLatestDate ?sourceLatestDate . }
-    OPTIONAL { ?source fed:hasPublishedDate ?sourcePublishedDate . }
-    OPTIONAL { ?record fed:hasEarliestDate ?recordEarliestDate . }
-    OPTIONAL { ?record fed:hasLatestDate ?recordLatestDate . }
+    OPTIONAL {
+        ?source fed:hasCreatedDate ?createdDate .
+    }
 }
 ORDER BY ?record ?source ?sourceType
+LIMIT 5
 ```
 
 **Results:**
 
-| record | source | sourceType | sourceCreatedDate | sourceEarliestDate | sourceLatestDate | sourcePublishedDate | recordEarliestDate | recordLatestDate |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AR_Benson_51 | BensonList | AuthorshipList |  | 1804-01-01 | 1804-07-12 | 1817-03-25 |  |  |
-| AR_Gideon_51 | GideonEdition | Edition |  | 1818-01-01 | 1818-12-31 |  |  |  |
-| AR_Kent_51 | KentList | AuthorshipList |  |  | 1804-07-12 |  | 1800-01-01 | 1804-07-12 |
-| AR_MadisonLetter_1787 | MadisonToRandolph1787 | Letter | 1787-12-02 |  |  |  |  |  |
-
-These results were generated from the local `schema.ttl`, `sources.ttl`, and `authorship_records.ttl`. Dates on the source and dates on the claim record are shown separately. Publication dates and date-range bounds are not treated as exact creation dates. Blank cells mean the property is not recorded.
+| claimant | record | source | sourceType | createdDate |
+| --- | --- | --- | --- | --- |
+| Madison | AR_Corrector_1 | CorrectorList | AuthorshipList |  |
+| Madison | AR_Corrector_1 | CorrectorList | Source |  |
+| Madison | AR_Corrector_10 | CorrectorList | AuthorshipList |  |
+| Madison | AR_Corrector_10 | CorrectorList | Source |  |
+| Madison | AR_Corrector_11 | CorrectorList | AuthorshipList |  |
 
 
 ## Competency Question Name
