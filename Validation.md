@@ -422,20 +422,30 @@ PREFIX fed: <https://w3id.org/federalist-paper-ontology/>
 
 SELECT DISTINCT ?source ?status ?location
 WHERE {
-    ?source fed:hasSourceStatus ?status ;
-            fed:hasLocation ?location .
+    ?source fed:hasSourceStatus ?status .
+
+    OPTIONAL {
+        ?source fed:hasLocation ?location .
+    }
 }
 ORDER BY ?status ?source
+LIMIT 10
 ```
 
 **Results:**
 
 | source | status | location |
 | --- | --- | --- |
+| BensonList | Lost |  |
+| HamiltonCopy | Lost |  |
+| CorrectorList | Surviving |  |
+| DawsonEdition | Surviving |  |
+| GideonEdition | Surviving |  |
+| HopkinsEdition | Surviving |  |
+| JCHamiltonEdition | Surviving |  |
 | JeffersonList | Surviving | Library of Congress, Rare Book Room |
 | KentList | Surviving | Columbia University Libraries |
 | MadisonCopy | Surviving | Library of Congress |
-| WashingtonCopyList | Surviving | National Archives |
 
 
 ## Competency Question Name

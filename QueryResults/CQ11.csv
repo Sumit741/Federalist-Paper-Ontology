@@ -1,5 +1,11 @@
 "source","status","location"
+"https://w3id.org/federalist-paper-ontology/BensonList","https://w3id.org/federalist-paper-ontology/Lost",
+"https://w3id.org/federalist-paper-ontology/HamiltonCopy","https://w3id.org/federalist-paper-ontology/Lost",
+"https://w3id.org/federalist-paper-ontology/CorrectorList","https://w3id.org/federalist-paper-ontology/Surviving",
+"https://w3id.org/federalist-paper-ontology/DawsonEdition","https://w3id.org/federalist-paper-ontology/Surviving",
+"https://w3id.org/federalist-paper-ontology/GideonEdition","https://w3id.org/federalist-paper-ontology/Surviving",
+"https://w3id.org/federalist-paper-ontology/HopkinsEdition","https://w3id.org/federalist-paper-ontology/Surviving",
+"https://w3id.org/federalist-paper-ontology/JCHamiltonEdition","https://w3id.org/federalist-paper-ontology/Surviving",
 "https://w3id.org/federalist-paper-ontology/JeffersonList","https://w3id.org/federalist-paper-ontology/Surviving","Library of Congress, Rare Book Room"
 "https://w3id.org/federalist-paper-ontology/KentList","https://w3id.org/federalist-paper-ontology/Surviving","Columbia University Libraries"
 "https://w3id.org/federalist-paper-ontology/MadisonCopy","https://w3id.org/federalist-paper-ontology/Surviving","Library of Congress"
-"https://w3id.org/federalist-paper-ontology/WashingtonCopyList","https://w3id.org/federalist-paper-ontology/Surviving","National Archives"
